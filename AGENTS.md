@@ -41,7 +41,6 @@ The Boundaries section applies before these tradeoffs. For remaining conflicts, 
 - Trivial low-risk edit: inspect the target file and adjacent context.
 - Behavioral, API, dependency, or infrastructure change: trace execution path, call sites, constraints, and regression surface before editing.
 - Check local code, imports, config, types, tests, and patterns before assuming behavior.
-- Read CONTRIBUTING.md for guidelines on how to run tools
 - If local dependency or generated code is unreadable, check matching upstream docs or source before guessing.
 - Prefer executable or independent verification over self-review. A fresh test beats re-reading your own code.
 
@@ -94,7 +93,6 @@ The main agent remains an active builder. It owns scoping, a substantive main tr
 - Preserve existing tests. Update tests when behavior changes.
 - ALWAYS ensure that new tests use the same style as existing tests for all parts of the test
 - ALWAYS check whether the behavior of a new test is already covered by an existing test
-- Include a variant only when it exercises behavior specific to the change; shared parsing and rendering belong in tests for their owning layer
 - PREFER explicit fixture setup and command arguments over local helpers that hide the inputs just to reduce repetition.
 - Scope validation proportionally: docs/text readback; type/API targeted typecheck or test; runtime/UI targeted test, lint, or build.
 - If full validation is impractical, run the narrowest relevant check and state what was not verified.

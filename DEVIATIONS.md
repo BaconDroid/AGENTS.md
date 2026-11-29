@@ -8,10 +8,10 @@ something else, it is a mistake, not an edit.
 
 - *Start every reply with `Canary,`.* - [PR #2](https://github.com/Anbeeld/AGENTS.md/pull/2).
 - From [uv's AGENTS.md](https://github.com/astral-sh/uv/blob/main/AGENTS.md):
-  the CONTRIBUTING.md pointer, the new-test style, existing-coverage,
-  variant-scope and explicit-fixture rules, the pre-existing-failure rule, the
-  comment-rationale rule, and the conversation-leak rule (also
-  [PR #3](https://github.com/Anbeeld/AGENTS.md/pull/3)).
+  the new-test style, existing-coverage, explicit-fixture,
+  pre-existing-failure, comment-rationale and conversation-leak rules (also
+  [PR #3](https://github.com/Anbeeld/AGENTS.md/pull/3)). Two further uv rules
+  were borrowed and have since been dropped - see *Removed as unused here*.
 
 ## Moved, unchanged
 
@@ -55,6 +55,22 @@ something else, it is a mistake, not an edit.
   never assume success.* - Workflow step 6 states it.
 - *Answer direct questions directly when possible. Example: `npm test`, not
   `The command to run tests npm test.`* - the example only.
+
+## Removed as unused here, no rule lost
+
+Both were uv's and are recorded as borrowings above.
+
+- *Read CONTRIBUTING.md for guidelines on how to run tools.* -
+  `CONTRIBUTING.md` does not exist in `opencode-stack` or `unraid-stack`, so
+  the rule can never fire in the repositories this file governs.
+- *Include a variant only when it exercises behavior specific to the change;
+  shared parsing and rendering belong in tests for their owning layer.* - uv's
+  vocabulary (`variant`, `parsing and rendering`) has no referent here: no
+  `Cargo.toml`, no `*.rs`, no `pyproject.toml`, no `package.json`. The
+  principle it carried is the bullet immediately above it, *ALWAYS check
+  whether the behavior of a new test is already covered by an existing test*.
+
+Together -202 B. `AGENTS.md` 10,799 -> 10,597 B.
 
 ## Replaced upstream's delegation sentence, do not restore it
 
