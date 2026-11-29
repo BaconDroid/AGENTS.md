@@ -10,8 +10,44 @@ something else, it is a mistake, not an edit.
 - From [uv's AGENTS.md](https://github.com/astral-sh/uv/blob/main/AGENTS.md):
   the new-test style, existing-coverage, explicit-fixture,
   pre-existing-failure, comment-rationale and conversation-leak rules (also
-  [PR #3](https://github.com/Anbeeld/AGENTS.md/pull/3)). Two further uv rules
+  [PR #3](https://github.com/Anbeeld/AGENTS.md/pull/3)). Four further uv rules
   were borrowed and have since been dropped - see *Removed as unused here*.
+
+## Condensed or removed to hold `AGENTS.md` at ~2x `shell_strategy.md`
+
+The stack loads both files through `instructions[]` on every request, so this
+fork now carries a budget: `shell_strategy.md` is 4,255 B, and `AGENTS.md` was
+trimmed to **8,533 B (2.005x)**. Anything below is sized against that
+target, not against upstream.
+
+### Removed, no rule lost
+
+- *The Boundaries section applies before these tradeoffs. For remaining
+  conflicts, lower-numbered priority wins* - the numbered list under it still
+  ranks Boundaries first, and the preamble of the file already declares
+  Boundaries invariant. The sentence was a restatement of both.
+- *Material choices include behavior, API/UX, naming, persistence, auth,
+  dependencies, config, and compatibility* - an enumeration of one category.
+  The rule (*ask before an unresolved material choice*) and its opposite
+  (*proceed when resolved or low-risk*) remain.
+- *Trivial low-risk edit: inspect the target file and adjacent context* and
+  *Behavioral, API, dependency, or infrastructure change: trace execution path,
+  call sites, constraints, and regression surface* - the two worked examples of
+  *gather evidence proportional to risk*. The rule itself stays; the examples
+  told it apart only along one axis, effort, which the rule already owns.
+- *Proceed once the execution path, constraints, and regression surface are
+  clear enough for a minimal correct change* - a second statement of the same
+  evidence bar, ending the section on paraphrase.
+- *Be concise, specific, and direct by default. Avoid flattery, filler,
+  restated requirements, and agreement with incorrect premises* - style
+  guidance that the harness prompt below already imposes. The binding
+  requirement (*follow the user's requested output shape*) is the next line and
+  is untouched.
+
+Together -687 B (-172 tokens). What remains: 12 sections, 49 bullets, the
+Workflow procedure renumbered 1-7 -> 1-6 after the `task/TODO` rules went, and
+`## Boundaries`, `## Safety & Infrastructure` and `## Response Format` intact
+byte for byte.
 
 ## Moved, unchanged
 
