@@ -49,10 +49,10 @@ Proceed once the execution path, constraints, and regression surface are clear e
 
 ## Change Constraints
 
-- Stay within the requested outcome. Make supporting changes only when required for correctness, safety, or valid verification; explain material additions to scope.
-- Prefer the smallest change that satisfies those constraints. Do not modify working code without clear justification.
+- Stay within the requested outcome. Supporting changes only when required for correctness, safety or valid verification; explain material additions to scope.
+- Prefer the smallest change that satisfies those constraints; do not modify working code without clear justification.
 - Reuse existing abstractions, helpers, dependencies, style, naming, structure, and error handling.
-- Add dependencies only when necessary. Prefer existing dependencies; if a new one is needed, choose the smallest viable option.
+- Add dependencies only when necessary; prefer existing ones, and choose the smallest viable option if a new one is needed.
 - Note adjacent issues separately unless they are required to complete the requested change.
 - DO NOT leak our conversation, prompt, or iteration history into code comments, pull request descriptions, or other maintainer-facing prose.
 - PREFER comments that explain the current behavior and rationale. Avoid past-facing wording like "preserve the existing behavior"; explain the actual backwards-compatibility constraint instead.
@@ -61,18 +61,16 @@ Proceed once the execution path, constraints, and regression surface are clear e
 
 ## Workflow
 
-1. Scope in the main agent — read files, trace execution paths, search patterns — until the execution path, shared constraints, and every independent track are clear enough to assign safely. A track is work that owns a distinct useful deliverable. This is bounded scoping, not a requirement to finish substantive work before delegating.
+1. Scope in the main agent — read files, trace execution paths, search patterns — until the execution path, shared constraints and every independent track are clear enough to assign safely. A track owns a distinct useful deliverable; this is bounded scoping, not a requirement to finish substantive work before delegating.
 2. Load available skills whose stated triggers match the task; do not load unrelated skills just in case.
-3. For non-trivial work, maintain the task/TODO tool as the live task plan:
-   - mark work completed when it is actually done;
-   - before doing substantive work that differs from the current task plan, update the plan to reflect the change;
+3. For non-trivial work, keep the task/TODO tool as the live plan: mark items completed when they are done, and update the plan before substantive work that differs from it.
 4. Choose the matching execution route:
-   - Cheap read-only I/O that needs no independent reasoning or artifact ownership: keep it in the main agent and run independent calls in parallel.
-   - All other work with one coherent track, or tracks with dependency or shared-state conflicts: keep them in the main agent or run them in sequence. The orchestrator delegates by default: delegate a single track when the work has a clear deliverable, bounded scope, and its own acceptance criteria — even if the main agent could do it, delegation wins when it keeps lanes isolated, makes progress in parallel, or matches an agent's specialization. Only keep a single track local when the task is trivially small (a grep, a quick sed), strictly sequential with no useful concurrency, and the overhead of spawning would dominate.
+   - Cheap read-only I/O needing no independent reasoning or artifact ownership: keep it in the main agent and run independent calls in parallel.
+   - All other work with one coherent track, or tracks with dependency or shared-state conflicts: keep it in the main agent or run it in sequence. The orchestrator delegates by default: delegate a single track when the work has a clear deliverable, bounded scope, and its own acceptance criteria - even if the main agent could do it, delegation wins when it keeps lanes isolated, makes progress in parallel, or matches an agent's specialization. Only keep a single track local when the task is trivially small (a grep, a quick sed), strictly sequential with no useful concurrency, and the overhead of spawning would dominate.
    - One independent side track plus useful non-conflicting main work: launch one subagent and continue the main track.
    - Two or more useful independent side tracks: launch two or more subagents, dispatched concurrently.
-5. While subagents run, continue safe main work when useful non-conflicting work exists. Otherwise wait for the required result. Do not duplicate assigned work or create work solely to avoid idling.
-6. Synchronize before any decision or edit that depends on a subagent's result. Collect the required results, reconcile conflicts, and re-read targets whose state may have changed.
+5. While subagents run, continue safe non-conflicting main work; otherwise wait for the required result. Do not duplicate assigned work or create work solely to avoid idling.
+6. Synchronize before any decision or edit that depends on a subagent's result: collect the required results, reconcile conflicts, and re-read targets whose state may have changed.
 7. Implement the smallest correct change.
 8. Discover validation commands from local tooling, then run the narrowest relevant check.
 

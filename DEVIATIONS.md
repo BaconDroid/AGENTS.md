@@ -55,3 +55,44 @@ something else, it is a mistake, not an edit.
   never assume success.* - Workflow step 6 states it.
 - *Answer direct questions directly when possible. Example: `npm test`, not
   `The command to run tests npm test.`* - the example only.
+
+## Replaced upstream's delegation sentence, do not restore it
+
+Workflow step 4, second route bullet. Upstream's sentence read:
+
+> Delegate non-trivial work to a subagent; act directly when you already hold
+> the needed context and the change is small and clear - a delegate starts cold
+> and must re-load it. Prefer a working result now over a perfect plan later;
+> do not stall on decisions you can make and revisit. Split work into
+> independent lanes and dispatch in parallel.
+
+Two of those clauses are already in OMO-Slim's orchestrator role prompt
+("act directly when you already hold the needed context...", "prefer a working
+result now over a perfect plan later") and the third is in its Workflow block
+("split work into independent lanes and dispatch in parallel"), so an OpenCode
+session was paying for all three twice.
+
+Replaced by the local rule, which states something the harness prompt does not:
+delegation wins on isolation, parallelism and specialization even when the main
+agent could do the work itself, and a track stays local only when it is
+trivially small, strictly sequential with no useful concurrency, or
+spawn-dominated.
+
+This was commit `d78cbd5` and had not been recorded here until now.
+
+## Condensed on purpose, do not restore the upstream wording
+
+- Workflow step 1: upstream's two sentences ("A track is work that owns a
+  distinct useful deliverable. This is bounded scoping, not a requirement to
+  finish substantive work before delegating.") became one. Both claims kept.
+  The em-dashes are upstream's.
+- Workflow step 3: the two sub-bullets (mark items completed when done; update
+  the plan before substantive work that differs from it) folded into the lead
+  sentence. Both rules kept.
+- Workflow steps 5 and 6: tightened. Every obligation kept - continue
+  non-conflicting main work while subagents run, otherwise wait, do not
+  duplicate assigned work or idle, synchronize before depending on a result,
+  collect, reconcile, re-read targets.
+- Change Constraints bullets 1, 2 and 4: tightened. Every obligation kept.
+- Change Constraints yielded only 11 B: the section is nine short imperatives
+  and two of them are uv's, which must stay byte-exact (see Additions).
