@@ -148,3 +148,51 @@ This was commit `d78cbd5` and had not been recorded here until now.
 - Change Constraints bullets 1, 2 and 4: tightened. Every obligation kept.
 - Change Constraints yielded only 11 B: the section is nine short imperatives
   and two of them are uv's, which must stay byte-exact (see Additions).
+
+## Additions 2026-11-30, quoted from their source
+
+Surveyed in full and adopted by owner decision; per-file verdicts (what was
+deliberately *not* adopted and why) are in the closing comment of
+[opencode-stack#79](https://github.com/BaconDroid/opencode-stack/issues/79).
+
+- From [systemfsoftware/constitution](https://github.com/systemfsoftware/constitution),
+  `CODING_STANDARDS.md` `SF-SEC-1` - Boundaries:
+  *NEVER put private-repository content into a public repository: names,
+  paths, hosts, people, emails, run IDs, or issue-tracker IDs. Public git
+  history cannot be erased.*
+- From the same repo, `WORKING.md` `SF-WRK-5` - Boundaries: *Before any
+  destructive or broad action, restate the instruction's verb and object in one
+  line and act strictly on that, not on a nearby interpretation.*
+- From the same repo, `REVIEW.md` *Evidence* - Evidence: *Cite `file:line` for
+  code-behavior claims; inferring from identifier names is not evidence. For
+  CLI flags, library APIs, or vendor behavior, cite live command output or
+  installed source, not documentation alone.*
+- From the same repo, `CODING_STANDARDS.md` `SF-TST-2` - Testing: *Derive
+  expected values from an oracle independent of the code under test
+  (requirement literal, independent fixture, second implementation); comparing
+  code against its own output cannot fail when the code is wrong.*
+- From the same repo, `WORKING.md` `SF-WRK-1` - Completion: *Stop only when
+  the task is complete or blocked by something only the user can provide; state
+  which applies.*
+- *Never `ctx_purge` by default: it is destructive and requires an explicit
+  user request with a verified target.* - Boundaries; local rule moved here
+  from `orchestrator_append.md` and `explorer_append.md` so every lane holding
+  the tool sees it. No upstream source.
+
+Deliberately not adopted: `SF-WRK-2` (routes decisions to Gemini), `SF-WRK-6`
+(single agent loop, conflicts with the orchestrator/subagent model by design),
+`REVIEW.md`'s org-specific P0-waiver, and `CODING_STANDARDS.md` wholesale.
+
+## Condensed again 2026-11-30 to offset the additions above, do not restore
+
+- Evidence bullets 2-3 and Change Constraints bullets 1 and 5 reworded by the
+  owner the same day (primary-artifact preference, non-author check, dropped
+  the redundant "dependencies" enumeration); every obligation kept.
+- Whole-file prose tightening after that: Uncertainty bullets merged to
+  equivalents, Workflow step 3's four routing cases into one sentence,
+  Subagents and Completion tightened. Section count, order, and all rules
+  unchanged; -391 B against the post-addition state.
+
+Budget note: `AGENTS.md` is 9,109 B = 2.14x `shell_strategy.md` (4,255 B).
+The 2.005x target held until the owner-directed additions above; the next
+trim should reclaim the delta.
