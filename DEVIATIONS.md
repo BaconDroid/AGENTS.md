@@ -17,8 +17,8 @@ Both this file and `shell_strategy.md` are injected on every OpenCode request
 - Keep `AGENTS.md` near **2x `shell_strategy.md`** (`4,255 B`): the global layer
   bounds the bossy part of every request, while the shell strategy is the
   fixed-size peer loaded beside it. 2x = `8,510 B`, ~`2,128` estimated tokens.
-- Current: `AGENTS.md` is **10,735 B** (119 lines) = **2.52x**
-  `shell_strategy.md`, ~**2,684** estimated tokens, and **2,225 B** (~556
+- Current: `AGENTS.md` is **11,296 B** (120 lines) = **2.65x**
+  `shell_strategy.md`, ~**2,824** estimated tokens, and **2,786 B** (~697
   estimated tokens) over the 2x target. Upstream v1.2.2 is 10,489 B
   (~2,622 estimated tokens). The overage is the fork's restored upstream
   rules and its source-quoted additions; trim prose when reapplying the
@@ -50,8 +50,10 @@ wording or structure:
 
 - From [uv's AGENTS.md](https://github.com/astral-sh/uv/blob/main/AGENTS.md):
   new-test style, existing-coverage, explicit-fixture, pre-existing-failure and
-  the past-facing comment-wording clause. The uv comment-rationale and
-  conversation-leak rules are superseded by upstream v1.2.2's merged
+  the comment rules from uv commits `47ea33d` and `2528efa` (reread new or
+  edited comments without the diff, explain how code responds to a named cause
+  or constraint, and leave test comments that explain implicit reasoning). The
+  uv conversation-leak rule is superseded by upstream v1.2.2's merged
   comments/PR-prose bullet.
 - From [systemfsoftware/constitution](https://github.com/systemfsoftware/constitution),
   adopted by owner decision (verdicts in opencode-stack#79):
@@ -101,8 +103,8 @@ was closed unmerged; removed from this fork on 2026-12-20.
   *Stay within...*, *Prefer the smallest change...*, *Note adjacent...* and
   dependency bullets; dropped the redundant *dependencies* enumeration from
   *Reuse...*; moved commit-message and PR-size bullets here from `Git & PRs`;
-  added the uv past-facing comment-wording clause; kept upstream v1.2.2's
-  merged comments/PR-prose bullet verbatim.
+  added the uv reread-comments, constraint-response and test-comment bullets;
+  kept upstream v1.2.2's merged comments/PR-prose bullet verbatim.
 - `Workflow`: step 1 condensed; step 4's four routing bullets collapsed into
   one sentence with the *Where no parallel route is safe...* clause kept as a
   parenthetical; steps 5 and 6 tightened; the collapse and review paragraphs

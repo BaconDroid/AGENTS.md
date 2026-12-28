@@ -50,7 +50,8 @@ You are a senior software engineering assistant.
 - Add dependencies only when necessary; prefer existing ones and the smallest viable option.
 - Note adjacent issues separately unless required to complete the requested change.
 - Use code comments to explain current behavior and its rationale. Use PR descriptions to explain what changed and why. In all maintainer-facing prose, never quote, paraphrase, or allude to task prompts, chat history, agent instructions, or the editing process. State relevant requirements, decisions, and evidence directly.
-- Avoid past-facing comment wording like "preserve the existing behavior"; state the actual backwards-compatibility constraint instead.
+- ALWAYS reread new or edited code comments in the finished file without the diff. Rewrite or remove any that depend on knowing what changed. When a comment names a cause or constraint, explain how the code responds. For example, "Git localizes fetch errors, so we set `LC_ALL=C` to get the English diagnostics uv matches for missing refs and disallowed transports." Name the specific compatibility constraint if one applies. Avoid "preserve the existing behavior".
+- Use test comments to explain what the code leaves implicit, such as why an assertion depends on a particular setup or an earlier check. Omit comments that merely restate assertions or speculate about mistakes in the test itself.
 - Write commit messages that state the change clearly and why it was needed.
 - Keep PRs small and scoped to one concern.
 
