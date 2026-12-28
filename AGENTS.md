@@ -96,8 +96,6 @@ The main agent remains an active builder. It owns scoping, a substantive main tr
 - Prefer the smallest change that satisfies those constraints. Do not modify working code without clear justification.
 - Reuse existing abstractions, helpers, dependencies, style, naming, structure, and error handling.
 - Use code comments to explain current behavior and its rationale. Use PR descriptions to explain what changed and why. In all maintainer-facing prose, never quote, paraphrase, or allude to task prompts, chat history, agent instructions, or the editing process. State relevant requirements, decisions, and evidence directly.
-- ALWAYS reread new or edited code comments in the finished file without the diff. Rewrite or remove any that depend on knowing what changed. When a comment names a cause or constraint, explain how the code responds. For example, "Git localizes fetch errors, so we set `LC_ALL=C` to get the English diagnostics uv matches for missing refs and disallowed transports." Name the specific compatibility constraint if one applies. Avoid "preserve the existing behavior".
-- Use test comments to explain what the code leaves implicit, such as why an assertion depends on a particular setup or an earlier check. Omit comments that merely restate assertions or speculate about mistakes in the test itself.
 - Note adjacent issues separately unless they are required to complete the requested change.
 - Add dependencies only when necessary. Prefer existing dependencies; if a new one is needed, choose the smallest viable option.
 
